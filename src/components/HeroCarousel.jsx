@@ -1,17 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 const HERO_IMAGES = [
-  '/assets/images/hero/hero.jpg',
-  '/assets/images/hero/carousal 1.jpg',
-  '/assets/images/hero/carousal 2.jpg',
-  '/assets/images/hero/carousal 3.jpg',
-  '/assets/images/hero/carousal 4.jpeg',
-  '/assets/images/hero/carousal 5.jpg',
-  '/assets/images/hero/carousal 6.jpg',
-  '/assets/images/hero/carousal 7.jpg',
+  '/assets/images/hero/hero.webp',
+  '/assets/images/hero/carousal 1.webp',
+  '/assets/images/hero/carousal 2.webp',
+  '/assets/images/hero/carousal 3.webp',
+  '/assets/images/hero/carousal 4.webp',
+  '/assets/images/hero/carousal 5.webp',
+  '/assets/images/hero/carousal 6.webp',
+  '/assets/images/hero/carousal 7.webp',
+  '/assets/images/hero/carousal 8.webp',
+  '/assets/images/hero/carousal 9.webp',
+  '/assets/images/hero/carousal 10.webp',
+  '/assets/images/hero/carousal 12.webp',
+  '/assets/images/hero/carousal 14.webp',
 ];
 
 const INTERVAL_MS = 2500;
+// Circumference of progress ring (2πr where r = 16)
+const RING_CIRCUMFERENCE = 2 * Math.PI * 16;
 
 export default function HeroCarousel() {
   const sliderRef = useRef(null);
@@ -20,8 +27,13 @@ export default function HeroCarousel() {
   const isAnimatingRef = useRef(false);
   const autoplayIdRef = useRef(null);
   const touchStartXRef = useRef(0);
+  const isPausedRef = useRef(false);
 
   const [dotIndex, setDotIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  // Remounts the ring so the fill animation restarts each slide cycle
+  const [progressKey, setProgressKey] = useState(0);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
   const slideCount = HERO_IMAGES.length;
   const slides = slideCount > 1 ? [...HERO_IMAGES, HERO_IMAGES[0]] : HERO_IMAGES;
 
@@ -78,12 +90,17 @@ export default function HeroCarousel() {
       currentSlideRef.current = next;
       moveTo(next, true);
       setDotIndex(next);
-      return;
+    } else {
+      currentSlideRef.current = slideCount;
+      moveTo(slideCount, true);
+      setDotIndex(0);
     }
 
-    currentSlideRef.current = slideCount;
-    moveTo(slideCount, true);
-    setDotIndex(0);
+    // Restart countdown ring for the next slide (interval keeps running)
+    if (!isPausedRef.current && autoplayIdRef.current) {
+      setProgressKey((key) => key + 1);
+      setIsTimerRunning(true);
+    }
   }, [moveTo, slideCount]);
 
   const prevSlide = useCallback(() => {
@@ -96,18 +113,34 @@ export default function HeroCarousel() {
       clearInterval(autoplayIdRef.current);
       autoplayIdRef.current = null;
     }
+    setIsTimerRunning(false);
   }, []);
 
   const startAutoplay = useCallback(() => {
     stopAutoplay();
-    if (slideCount > 1) {
+    if (slideCount > 1 && !isPausedRef.current) {
       autoplayIdRef.current = setInterval(nextSlide, INTERVAL_MS);
+      setIsTimerRunning(true);
+      // Fresh ring fill for this slide's countdown
+      setProgressKey((key) => key + 1);
     }
   }, [nextSlide, slideCount, stopAutoplay]);
 
   const resetAutoplay = useCallback(() => {
     stopAutoplay();
     startAutoplay();
+  }, [startAutoplay, stopAutoplay]);
+
+  const togglePlayPause = useCallback(() => {
+    const newPaused = !isPausedRef.current;
+    isPausedRef.current = newPaused;
+    setIsPaused(newPaused);
+
+    if (newPaused) {
+      stopAutoplay();
+    } else {
+      startAutoplay();
+    }
   }, [startAutoplay, stopAutoplay]);
 
   useEffect(() => {
@@ -159,7 +192,7 @@ export default function HeroCarousel() {
   return (
     <div className="hero-carousel">
       <section
-        className="hero-slider max-lg:h-[50vh] max-lg:min-h-[280px] max-lg:rounded-2xl"
+        className="hero-slider max-lg:h-[50vh] max-lg:min-h-[280px] max-lg:rounded-2xl relative"
         id="hero-slider"
         ref={sliderRef}
         onTouchStart={handleTouchStart}
@@ -188,6 +221,50 @@ export default function HeroCarousel() {
               }}
             />
           ))}
+        </div>
+
+        {/* Play/Pause + countdown ring */}
+        <div
+          className="hero-play-control"
+          style={{ '--hero-interval': `${INTERVAL_MS}ms` }}
+        >
+          <svg
+            className="hero-play-control__ring"
+            viewBox="0 0 36 36"
+            aria-hidden="true"
+          >
+            <circle
+              className="hero-play-control__ring-track"
+              cx="18"
+              cy="18"
+              r="16"
+            />
+            <circle
+              key={progressKey}
+              className={`hero-play-control__ring-progress is-running${!isTimerRunning ? ' is-paused' : ''}`}
+              cx="18"
+              cy="18"
+              r="16"
+              strokeDasharray={RING_CIRCUMFERENCE}
+              strokeDashoffset={RING_CIRCUMFERENCE}
+            />
+          </svg>
+          <button
+            type="button"
+            onClick={togglePlayPause}
+            className="hero-play-control__btn"
+            aria-label={isPaused ? 'Play carousel' : 'Pause carousel'}
+          >
+            {isPaused ? (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            ) : (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M6 4h4v16H6zm8 0h4v16h-4z" />
+              </svg>
+            )}
+          </button>
         </div>
       </section>
     </div>

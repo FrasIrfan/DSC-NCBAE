@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import NavHashLink from './NavHashLink.jsx';
+import ConnectModal from './ConnectModal.jsx';
 import useScrollNavbar from '../hooks/useScrollNavbar.js';
 import { scrollToTop } from '../utils/scrollToTop.js';
 
@@ -14,11 +15,21 @@ export default function Navbar() {
   const isAbout = pathname === '/about';
   const visible = useScrollNavbar();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [connectOpen, setConnectOpen] = useState(false);
 
   const handleNavClick = () => {
     scrollToTop();
     closeMenu(setMenuOpen);
   };
+
+  const openConnect = () => {
+    closeMenu(setMenuOpen);
+    setConnectOpen(true);
+  };
+
+  const closeConnect = useCallback(() => {
+    setConnectOpen(false);
+  }, []);
 
   return (
     <>
@@ -26,21 +37,42 @@ export default function Navbar() {
       <div className={`navbar-fixed max-lg:px-3 max-lg:pt-4${visible ? ' navbar-fixed--visible' : ' navbar-fixed--hidden'}`}>
         <nav className="navbar">
           <div className="nav-links max-lg:flex-col max-lg:rounded-3xl max-lg:pl-0 max-lg:gap-0">
-            <div className="max-lg:flex lg:hidden max-lg:items-center max-lg:justify-between max-lg:w-full max-lg:px-4 max-lg:py-2">
+            <Link
+              to="/"
+              className="nav-logo max-lg:hidden"
+              onClick={handleNavClick}
+              aria-label="DSC NCBAE home"
+            >
+              <img src="/assets/images/brand/dsc-logo.webp" alt="DSC NCBAE" />
+            </Link>
+
+            <div className="max-lg:flex lg:hidden max-lg:items-center max-lg:w-full max-lg:px-3 max-lg:py-2 max-lg:gap-3">
               <button
                 type="button"
-                className="flex flex-col justify-center gap-1.5 p-1"
+                className={`nav-menu-toggle${menuOpen ? ' is-open' : ''}`}
                 aria-label={menuOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((open) => !open)}
               >
-                <span className={`block h-0.5 w-6 bg-[#1A1A1A] transition-transform ${menuOpen ? 'translate-y-2 rotate-45' : ''}`} />
-                <span className={`block h-0.5 w-6 bg-[#1A1A1A] transition-opacity ${menuOpen ? 'opacity-0' : ''}`} />
-                <span className={`block h-0.5 w-6 bg-[#1A1A1A] transition-transform ${menuOpen ? '-translate-y-2 -rotate-45' : ''}`} />
+                <span className="nav-menu-toggle__bar" />
+                <span className="nav-menu-toggle__bar" />
+                <span className="nav-menu-toggle__bar" />
               </button>
-              <a href="#" className="btn-join max-lg:rounded-2xl max-lg:border-l-0 max-lg:px-4 max-lg:py-2 max-lg:self-auto max-lg:ml-0 max-lg:min-h-0">
-                Join Us
-              </a>
+              <Link
+                to="/"
+                className="nav-logo"
+                onClick={handleNavClick}
+                aria-label="DSC NCBAE home"
+              >
+                <img src="/assets/images/brand/dsc-logo.webp" alt="DSC NCBAE" />
+              </Link>
+              <button
+                type="button"
+                className="btn-join max-lg:rounded-2xl max-lg:border-l-0 max-lg:px-4 max-lg:py-2 max-lg:self-auto max-lg:ml-auto max-lg:min-h-0"
+                onClick={openConnect}
+              >
+                Connect with us
+              </button>
             </div>
 
             <div
@@ -51,13 +83,16 @@ export default function Navbar() {
               <NavHashLink hash="team" onClick={() => closeMenu(setMenuOpen)}>Team</NavHashLink>
               <NavHashLink hash="mission" onClick={() => closeMenu(setMenuOpen)}>Our Mission</NavHashLink>
               <a href="#" onClick={() => closeMenu(setMenuOpen)}>Gallery</a>
-              <a href="#" onClick={() => closeMenu(setMenuOpen)}>Contact Us</a>
             </div>
 
-            <a href="#" className="btn-join max-lg:hidden">Join Us</a>
+            <button type="button" className="btn-join max-lg:hidden" onClick={openConnect}>
+              Connect with us
+            </button>
           </div>
         </nav>
       </div>
+
+      <ConnectModal open={connectOpen} onClose={closeConnect} />
     </>
   );
 }

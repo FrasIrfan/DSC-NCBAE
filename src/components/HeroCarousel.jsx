@@ -17,8 +17,17 @@ const HERO_IMAGES = [
 ];
 
 const INTERVAL_MS = 2500;
-// Circumference of progress ring (2πr where r = 16)
 const RING_CIRCUMFERENCE = 2 * Math.PI * 16;
+
+function preloadImage(url, onReady) {
+  if (!url) return;
+  const img = new Image();
+  img.decoding = 'async';
+  img.onload = () => onReady?.(url);
+  img.onerror = () => onReady?.(url);
+  // Encode spaces so mobile browsers fetch reliably
+  img.src = encodeURI(url);
+}
 
 export default function HeroCarousel() {
   const sliderRef = useRef(null);
@@ -28,14 +37,37 @@ export default function HeroCarousel() {
   const autoplayIdRef = useRef(null);
   const touchStartXRef = useRef(0);
   const isPausedRef = useRef(false);
+  const readyRef = useRef(new Set());
 
   const [dotIndex, setDotIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  // Remounts the ring so the fill animation restarts each slide cycle
   const [progressKey, setProgressKey] = useState(0);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
+  // Triggers re-render when newly preloaded slides become ready
+  const [readyVersion, setReadyVersion] = useState(0);
+
   const slideCount = HERO_IMAGES.length;
   const slides = slideCount > 1 ? [...HERO_IMAGES, HERO_IMAGES[0]] : HERO_IMAGES;
+
+  const markReady = useCallback((url) => {
+    if (readyRef.current.has(url)) return;
+    readyRef.current.add(url);
+    setReadyVersion((v) => v + 1);
+  }, []);
+
+  const ensureLoaded = useCallback((url) => {
+    if (!url || readyRef.current.has(url)) return;
+    preloadImage(url, markReady);
+  }, [markReady]);
+
+  // Keep current / previous / next slides warm (not the full gallery)
+  const warmNearby = useCallback((index) => {
+    if (slideCount <= 0) return;
+    const safe = ((index % slideCount) + slideCount) % slideCount;
+    ensureLoaded(HERO_IMAGES[safe]);
+    ensureLoaded(HERO_IMAGES[(safe + 1) % slideCount]);
+    ensureLoaded(HERO_IMAGES[(safe - 1 + slideCount) % slideCount]);
+  }, [ensureLoaded, slideCount]);
 
   const moveTo = useCallback((index, animate = true) => {
     const slider = sliderRef.current;
@@ -69,16 +101,18 @@ export default function HeroCarousel() {
     moveTo(0, false);
     setDotIndex(0);
     isAnimatingRef.current = false;
-  }, [moveTo]);
+    warmNearby(0);
+  }, [moveTo, warmNearby]);
 
   const goToSlide = useCallback((index) => {
     if (isAnimatingRef.current || index < 0 || index >= slideCount) return;
 
+    warmNearby(index);
     isAnimatingRef.current = true;
     currentSlideRef.current = index;
     moveTo(index, true);
     setDotIndex(index);
-  }, [moveTo, slideCount]);
+  }, [moveTo, slideCount, warmNearby]);
 
   const nextSlide = useCallback(() => {
     if (isAnimatingRef.current || slideCount <= 1) return;
@@ -87,21 +121,23 @@ export default function HeroCarousel() {
 
     if (currentSlideRef.current < slideCount - 1) {
       const next = currentSlideRef.current + 1;
+      warmNearby(next);
       currentSlideRef.current = next;
       moveTo(next, true);
       setDotIndex(next);
     } else {
+      // Advance onto cloned first slide — ensure first is ready
+      warmNearby(0);
       currentSlideRef.current = slideCount;
       moveTo(slideCount, true);
       setDotIndex(0);
     }
 
-    // Restart countdown ring for the next slide (interval keeps running)
     if (!isPausedRef.current && autoplayIdRef.current) {
       setProgressKey((key) => key + 1);
       setIsTimerRunning(true);
     }
-  }, [moveTo, slideCount]);
+  }, [moveTo, slideCount, warmNearby]);
 
   const prevSlide = useCallback(() => {
     if (isAnimatingRef.current || currentSlideRef.current <= 0) return;
@@ -121,7 +157,6 @@ export default function HeroCarousel() {
     if (slideCount > 1 && !isPausedRef.current) {
       autoplayIdRef.current = setInterval(nextSlide, INTERVAL_MS);
       setIsTimerRunning(true);
-      // Fresh ring fill for this slide's countdown
       setProgressKey((key) => key + 1);
     }
   }, [nextSlide, slideCount, stopAutoplay]);
@@ -142,6 +177,11 @@ export default function HeroCarousel() {
       startAutoplay();
     }
   }, [startAutoplay, stopAutoplay]);
+
+  // First paint: only warm slide 0 + 1
+  useEffect(() => {
+    warmNearby(0);
+  }, [warmNearby]);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -189,6 +229,9 @@ export default function HeroCarousel() {
     startAutoplay();
   };
 
+  // readyVersion read so slides re-render when images finish loading
+  void readyVersion;
+
   return (
     <div className="hero-carousel">
       <section
@@ -199,14 +242,17 @@ export default function HeroCarousel() {
         onTouchEnd={handleTouchEnd}
       >
         <div className="hero-slider-track" ref={trackRef}>
-          {slides.map((imgUrl, index) => (
-            <div
-              key={`${imgUrl}-${index}`}
-              className="hero-slide"
-              style={{ backgroundImage: `url('${imgUrl}')` }}
-              aria-hidden={index === slides.length - 1 && slideCount > 1 ? true : undefined}
-            />
-          ))}
+          {slides.map((imgUrl, index) => {
+            const isReady = readyRef.current.has(imgUrl);
+            return (
+              <div
+                key={`${imgUrl}-${index}`}
+                className={`hero-slide${isReady ? ' is-ready' : ''}`}
+                style={isReady ? { backgroundImage: `url("${encodeURI(imgUrl)}")` } : undefined}
+                aria-hidden={index === slides.length - 1 && slideCount > 1 ? true : undefined}
+              />
+            );
+          })}
         </div>
         <div className="hero-dots" id="hero-dots" aria-label="Carousel pagination">
           {HERO_IMAGES.map((_, index) => (
@@ -223,7 +269,6 @@ export default function HeroCarousel() {
           ))}
         </div>
 
-        {/* Play/Pause + countdown ring */}
         <div
           className="hero-play-control"
           style={{ '--hero-interval': `${INTERVAL_MS}ms` }}

@@ -55,9 +55,21 @@ export default function Home() {
           <Link to="/about" className="btn-view-more">View More ⚡</Link>
         </div>
         <div className="about-image max-lg:h-[280px] max-lg:w-full">
-          <img src="/assets/images/about/about-image.webp" alt="About DSC NCBAE" className="main-about-img" />
+          <img
+            src="/assets/images/about/about-image.webp"
+            alt="About DSC NCBAE"
+            className="main-about-img"
+            loading="lazy"
+            decoding="async"
+          />
           <div className="circular-badge max-lg:-top-4 max-lg:-right-4 max-lg:w-14 max-lg:h-14">
-            <img src="/assets/images/brand/dsc-logo.webp" alt="DSC Logo" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%' }} />
+            <img
+              src="/assets/images/brand/dsc-logo.webp"
+              alt="DSC Logo"
+              style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: '50%' }}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
       </section>
@@ -70,28 +82,28 @@ export default function Home() {
         </div>
         <div className="experts-grid max-lg:grid-cols-2 max-lg:gap-4">
           <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-1.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Abdul Raheem" />
+            <img src="/assets/images/team/expert-1.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Abdul Raheem" loading="lazy" decoding="async" />
             <div className="expert-badge blue-badge">Abdul Raheem 🔥</div>
           </div>
           <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-2.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Raveem Saeed" />
+            <img src="/assets/images/team/expert-2.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Raveem Saeed" loading="lazy" decoding="async" />
             <div className="expert-badge blue-badge">Raveem Saeed 🔥</div>
           </div>
           <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-3.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Momin Munir" />
+            <img src="/assets/images/team/expert-3.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Momin Munir" loading="lazy" decoding="async" />
             <div className="expert-badge blue-badge">Momin Munir 🔥</div>
             <div className="expert-role-note">Lead Internal Affairs</div>
           </div>
           <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-4.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Zainab Batool" />
+            <img src="/assets/images/team/expert-4.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Zainab Batool" loading="lazy" decoding="async" />
             <div className="expert-badge blue-badge">Zainab Batool 🔥</div>
           </div>
           <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-5.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Subhan Abad" />
+            <img src="/assets/images/team/expert-5.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Subhan Abad" loading="lazy" decoding="async" />
             <div className="expert-badge blue-badge">Subhan Abad 🔥</div>
           </div>
           <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-6.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Salman Aslam" />
+            <img src="/assets/images/team/expert-6.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Salman Aslam" loading="lazy" decoding="async" />
             <div className="expert-badge blue-badge">Salman Aslam 🔥</div>
           </div>
         </div>
@@ -104,11 +116,11 @@ export default function Home() {
         </div>
         <div className="faculty-grid max-lg:grid-cols-2 max-lg:gap-4">
           <div className="faculty-card yellow-card">
-            <img src="/assets/images/faculty/iramsaba.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Ma'am Iram Saba" />
+            <img src="/assets/images/faculty/iramsaba.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Ma'am Iram Saba" loading="lazy" decoding="async" />
             <div className="faculty-badge green-badge">Ma&apos;am Iram Saba 🛡️</div>
           </div>
           <div className="faculty-card yellow-card">
-            <img src="/assets/images/faculty/fac-4.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Ma'am Aina Batool" />
+            <img src="/assets/images/faculty/fac-4.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Ma'am Aina Batool" loading="lazy" decoding="async" />
             <div className="faculty-badge green-badge">Ma&apos;am Aina Batool 🛡️</div>
           </div>
           <div className="faculty-card white-card text-card">
@@ -121,6 +133,8 @@ export default function Home() {
               className="text-card__logo"
               src="/assets/images/brand/dsc-logo.webp"
               alt="DSC NCBAE"
+              loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
@@ -141,6 +155,8 @@ export default function Home() {
                 <img
                   src={`/assets/images/collaborators/${collab.file}`}
                   alt={collab.name}
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="collab-card__name">{collab.name}</span>
               </div>
@@ -161,7 +177,7 @@ export default function Home() {
               className={`polaroid p${index + 1} max-lg:!rotate-0 max-lg:!mt-0 max-lg:w-[85%] max-lg:max-w-[300px]`}
             >
               <div className="polaroid-image">
-                <img src={item.image} alt={item.title} />
+                <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
               </div>
               <div className="polaroid-text">
                 <p>{item.title}</p>

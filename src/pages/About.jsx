@@ -20,6 +20,8 @@ export default function About() {
           src="/assets/images/about/about-image.webp"
           alt="DSC Group Photo"
           className="max-lg:rounded-2xl max-lg:h-[40vh] max-lg:min-h-[240px]"
+          fetchPriority="high"
+          decoding="async"
         />
       </section>
 
@@ -44,7 +46,7 @@ export default function About() {
 
         <div className="tenure-card tenure-card--profile max-lg:!flex-col max-lg:!h-auto max-lg:rounded-3xl">
           <div className="tenure-image max-lg:!max-w-none max-lg:!flex-none max-lg:w-[calc(100%-1.7rem)] max-lg:mx-auto max-lg:aspect-[4/3] max-lg:!m-3">
-            <img src="/assets/images/leadership/maaz.webp" alt="Maaz" />
+            <img src="/assets/images/leadership/maaz.webp" alt="Maaz" loading="lazy" decoding="async" />
           </div>
           <div className="tenure-info max-lg:px-4 max-lg:pb-6 max-lg:pt-2">
             <h2 className="max-lg:!text-2xl">Maaz</h2>
@@ -58,7 +60,7 @@ export default function About() {
 
         <div className="tenure-card reverse max-lg:!flex-col max-lg:!h-auto max-lg:rounded-3xl">
           <div className="tenure-image max-lg:!max-w-none max-lg:!flex-none max-lg:w-[calc(100%-1.7rem)] max-lg:mx-auto max-lg:aspect-[4/3] max-lg:!m-3">
-            <img src="/assets/images/leadership/hoorab.webp" alt="Hoorab" />
+            <img src="/assets/images/leadership/hoorab.webp" alt="Hoorab" loading="lazy" decoding="async" />
           </div>
           <div className="tenure-info max-lg:px-4 max-lg:pb-6 max-lg:pt-2">
             <h2 className="max-lg:!text-2xl">Hoorab</h2>
@@ -72,7 +74,7 @@ export default function About() {
 
         <div className="tenure-card tenure-card--profile max-lg:!flex-col max-lg:!h-auto max-lg:rounded-3xl">
           <div className="tenure-image max-lg:!max-w-none max-lg:!flex-none max-lg:w-[calc(100%-1.7rem)] max-lg:mx-auto max-lg:aspect-[4/3] max-lg:!m-3">
-            <img src="/assets/images/leadership/fras.webp" alt="Fras Irfan" />
+            <img src="/assets/images/leadership/fras.webp" alt="Fras Irfan" loading="lazy" decoding="async" />
           </div>
           <div className="tenure-info max-lg:px-4 max-lg:pb-6 max-lg:pt-2">
             <h2 className="max-lg:!text-2xl">Fras Irfan</h2>
@@ -86,7 +88,7 @@ export default function About() {
 
         <div className="tenure-card reverse max-lg:!flex-col max-lg:!h-auto max-lg:rounded-3xl">
           <div className="tenure-image max-lg:!max-w-none max-lg:!flex-none max-lg:w-[calc(100%-1.7rem)] max-lg:mx-auto max-lg:aspect-[4/3] max-lg:!m-3">
-            <img src="/assets/images/leadership/Abd rah.webp" alt="Abdul-Raheem" />
+            <img src="/assets/images/leadership/Abd rah.webp" alt="Abdul-Raheem" loading="lazy" decoding="async" />
           </div>
           <div className="tenure-info max-lg:px-4 max-lg:pb-6 max-lg:pt-2">
             <h2 className="max-lg:!text-2xl">Abdul-Raheem</h2>

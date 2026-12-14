@@ -103,8 +103,8 @@ export default function Home() {
             <div className="expert-badge blue-badge">Subhan Abad 🔥</div>
           </div>
           <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-6.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Salman Aslam" loading="lazy" decoding="async" />
-            <div className="expert-badge blue-badge">Salman Aslam 🔥</div>
+            <img src="/assets/images/team/ahmad-yaseen.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Ahmad Yaseen" loading="lazy" decoding="async" />
+            <div className="expert-badge blue-badge">Ahmad Yaseen 🔥</div>
           </div>
         </div>
       </section>

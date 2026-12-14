@@ -116,8 +116,8 @@ export default function Home() {
         </div>
         <div className="faculty-grid max-lg:grid-cols-2 max-lg:gap-4">
           <div className="faculty-card yellow-card">
-            <img src="/assets/images/faculty/iramsaba.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Ma'am Iram Saba" loading="lazy" decoding="async" />
-            <div className="faculty-badge green-badge">Ma&apos;am Iram Saba 🛡️</div>
+            <img src="/assets/images/faculty/abdul-wahid.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Prof. Abdul Wahid" loading="lazy" decoding="async" />
+            <div className="faculty-badge green-badge">Prof. Abdul Wahid 🛡️</div>
           </div>
           <div className="faculty-card yellow-card">
             <img src="/assets/images/faculty/fac-4.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Ma'am Aina Batool" loading="lazy" decoding="async" />

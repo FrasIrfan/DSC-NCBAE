@@ -15,6 +15,15 @@ const COLLABORATORS = [
   { file: 'Vanar.webp', name: 'Vanar' },
 ];
 
+const TEAM = [
+  { name: 'Abdul Raheem', role: 'Lead DSC', file: 'expert-1.webp' },
+  { name: 'Raveem Saeed', role: 'Co-Lead', file: 'expert-2.webp' },
+  { name: 'Momin Munir', role: 'Lead Internal Affairs', file: 'expert-3.webp' },
+  { name: 'Zainab Batool', role: 'Graphic Designing Lead', file: 'expert-4.webp', position: 'top' },
+  { name: 'Subhan Abad', role: 'Development Lead', file: 'expert-5.webp' },
+  { name: 'Ahmad Yaseen', role: 'Event Management Lead', file: 'ahmad-yaseen.webp' },
+];
+
 const WHAT_WE_DO = [
   {
     title: 'Workshops',
@@ -83,32 +92,20 @@ export default function Home() {
           <h2 className="max-lg:!text-3xl">🔥 Our DSC Experts 🔥</h2>
           <p className="subtitle-small">Highly Skilled Professionals</p>
         </div>
-        <div className="experts-grid max-lg:grid-cols-2 max-lg:gap-4">
-          <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-1.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Abdul Raheem" loading="lazy" decoding="async" />
-            <div className="expert-badge blue-badge">Abdul Raheem 🔥</div>
-          </div>
-          <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-2.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Raveem Saeed" loading="lazy" decoding="async" />
-            <div className="expert-badge blue-badge">Raveem Saeed 🔥</div>
-          </div>
-          <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-3.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Momin Munir" loading="lazy" decoding="async" />
-            <div className="expert-badge blue-badge">Momin Munir 🔥</div>
-            <div className="expert-role-note">Lead Internal Affairs</div>
-          </div>
-          <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-4.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Zainab Batool" loading="lazy" decoding="async" />
-            <div className="expert-badge blue-badge">Zainab Batool 🔥</div>
-          </div>
-          <div className="expert-card red-card">
-            <img src="/assets/images/team/expert-5.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Subhan Abad" loading="lazy" decoding="async" />
-            <div className="expert-badge blue-badge">Subhan Abad 🔥</div>
-          </div>
-          <div className="expert-card red-card">
-            <img src="/assets/images/team/ahmad-yaseen.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Ahmad Yaseen" loading="lazy" decoding="async" />
-            <div className="expert-badge blue-badge">Ahmad Yaseen 🔥</div>
-          </div>
+        <div className="experts-grid lg:!gap-y-20 max-lg:grid-cols-2 max-lg:!gap-x-4 max-lg:!gap-y-14">
+          {TEAM.map((member) => (
+            <div key={member.name} className="expert-card red-card">
+              <img
+                src={`/assets/images/team/${member.file}`}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: member.position, borderRadius: '15px' }}
+                alt={member.name}
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="expert-badge blue-badge">{member.name} 🔥</div>
+              <div className="expert-role-note max-lg:!block max-lg:!top-full max-lg:!bottom-auto max-lg:!inset-x-0 max-lg:!mt-4 max-lg:!text-xs max-lg:text-center">{member.role}</div>
+            </div>
+          ))}
         </div>
       </section>
 

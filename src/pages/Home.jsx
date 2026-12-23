@@ -104,8 +104,8 @@ export default function Home() {
                 loading="lazy"
                 decoding="async"
               />
-              <div className="expert-badge blue-badge">{member.name} 🔥</div>
-              <div className="expert-role-note max-lg:!block max-lg:!top-full max-lg:!bottom-auto max-lg:!inset-x-0 max-lg:!mt-4 max-lg:!text-[0.7rem] max-lg:whitespace-nowrap max-lg:text-center">{member.role}</div>
+              <div className="expert-badge blue-badge whitespace-nowrap lg:max-xl:!left-3">{member.name} 🔥</div>
+              <div className="expert-role-note whitespace-nowrap lg:max-xl:!left-3 max-lg:!block max-lg:!top-full max-lg:!bottom-auto max-lg:!inset-x-0 max-lg:!mt-4 max-lg:!text-[0.7rem] max-lg:text-center">{member.role}</div>
             </div>
           ))}
         </div>

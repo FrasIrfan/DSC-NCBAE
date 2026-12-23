@@ -26,6 +26,13 @@ const TEAM = [
   { name: 'Azlan Akbar', role: 'Operations Lead', file: 'azlan-akbar.webp' },
 ];
 
+// Leave out `file` for anyone without a photo: the card shows a placeholder.
+const FACULTY = [
+  { name: 'Prof. Abdul Wahid', file: 'abdul-wahid.webp' },
+  { name: "Ma'am Aina Batool", file: 'fac-4.webp', position: 'top' },
+  { name: "Ma'am Arfa" },
+];
+
 const WHAT_WE_DO = [
   {
     title: 'Workshops',
@@ -116,23 +123,37 @@ export default function Home() {
           <span className="section-subtitle">OUR FACULTY ADVISORS</span>
           <h2 className="max-lg:!text-3xl">💡 Our Faculty Advisors 💡</h2>
         </div>
-        <div className="faculty-grid max-lg:grid-cols-2 max-lg:gap-4">
-          <div className="faculty-card yellow-card">
-            <img src="/assets/images/faculty/abdul-wahid.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '15px' }} alt="Prof. Abdul Wahid" loading="lazy" decoding="async" />
-            <div className="faculty-badge green-badge">Prof. Abdul Wahid 🛡️</div>
-          </div>
-          <div className="faculty-card yellow-card">
-            <img src="/assets/images/faculty/fac-4.webp" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', borderRadius: '15px' }} alt="Ma'am Aina Batool" loading="lazy" decoding="async" />
-            <div className="faculty-badge green-badge">Ma&apos;am Aina Batool 🛡️</div>
-          </div>
-          <div className="faculty-card white-card text-card">
-            <h3>
+        <div className="faculty-grid lg:!grid-cols-4 lg:!gap-x-8 max-lg:grid-cols-2 max-lg:!gap-x-4 max-lg:!gap-y-7">
+          {FACULTY.map((member) => (
+            <div key={member.name} className="faculty-card yellow-card">
+              {member.file ? (
+                <img
+                  className="block"
+                  src={`/assets/images/faculty/${member.file}`}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: member.position, borderRadius: '15px' }}
+                  alt={member.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="flex h-full w-full items-end justify-center overflow-hidden rounded-xl bg-[#FFF4D6] lg:rounded-[15px]">
+                  <svg viewBox="0 0 100 100" className="h-[82%]" fill="#E9BE55" aria-hidden="true">
+                    <circle cx="50" cy="32" r="20" />
+                    <path d="M10 100c0-24 17-40 40-40s40 16 40 40z" />
+                  </svg>
+                </div>
+              )}
+              <div className="faculty-badge green-badge whitespace-nowrap lg:max-xl:!left-3">{member.name} 🛡️</div>
+            </div>
+          ))}
+          <div className="faculty-card white-card text-card !col-auto !aspect-square !flex-col !items-center !justify-center !gap-[6%] !p-3 !text-center">
+            <h3 className="!text-center !leading-tight max-lg:!text-base lg:!text-[1.7vw]">
               Learn<br />
               Connect<br />
               Grow
             </h3>
             <img
-              className="text-card__logo"
+              className="text-card__logo !order-first !m-0 !h-auto !w-[48%] !rounded-none"
               src="/assets/images/brand/dsc-logo.webp"
               alt="DSC NCBAE"
               loading="lazy"

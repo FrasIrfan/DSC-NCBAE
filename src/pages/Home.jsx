@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar.jsx';
 import HeroCarousel from '../components/HeroCarousel.jsx';
+import EventsSection from '../components/EventsSection.jsx';
 import Footer from '../components/Footer.jsx';
 import Seo from '../components/Seo.jsx';
 
@@ -46,6 +47,8 @@ export default function Home() {
         <Navbar />
         <HeroCarousel />
       </header>
+
+      <EventsSection />
 
       <section className="about-section max-lg:flex-col max-lg:gap-8 max-lg:py-12 max-lg:px-6">
         <div className="about-content">

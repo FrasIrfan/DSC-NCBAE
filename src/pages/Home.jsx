@@ -22,6 +22,8 @@ const TEAM = [
   { name: 'Zainab Batool', role: 'Graphic Designing Lead', file: 'expert-4.webp', position: 'top' },
   { name: 'Subhan Abad', role: 'Development Lead', file: 'expert-5.webp' },
   { name: 'Ahmad Yaseen', role: 'Event Management Lead', file: 'ahmad-yaseen.webp' },
+  { name: 'Jahandad Rao', role: 'Event Management Co-Lead', file: 'jahandad-rao.webp' },
+  { name: 'Azlan Akbar', role: 'Operations Lead', file: 'azlan-akbar.webp' },
 ];
 
 const WHAT_WE_DO = [
@@ -92,7 +94,7 @@ export default function Home() {
           <h2 className="max-lg:!text-3xl">🔥 Our DSC Experts 🔥</h2>
           <p className="subtitle-small">Highly Skilled Professionals</p>
         </div>
-        <div className="experts-grid lg:!gap-y-20 max-lg:grid-cols-2 max-lg:!gap-x-4 max-lg:!gap-y-14">
+        <div className="experts-grid lg:!grid-cols-4 lg:!gap-x-8 lg:!gap-y-20 max-lg:grid-cols-2 max-lg:!gap-x-4 max-lg:!gap-y-14 max-lg:mb-8">
           {TEAM.map((member) => (
             <div key={member.name} className="expert-card red-card">
               <img
@@ -103,7 +105,7 @@ export default function Home() {
                 decoding="async"
               />
               <div className="expert-badge blue-badge">{member.name} 🔥</div>
-              <div className="expert-role-note max-lg:!block max-lg:!top-full max-lg:!bottom-auto max-lg:!inset-x-0 max-lg:!mt-4 max-lg:!text-xs max-lg:text-center">{member.role}</div>
+              <div className="expert-role-note max-lg:!block max-lg:!top-full max-lg:!bottom-auto max-lg:!inset-x-0 max-lg:!mt-4 max-lg:!text-[0.7rem] max-lg:whitespace-nowrap max-lg:text-center">{member.role}</div>
             </div>
           ))}
         </div>
